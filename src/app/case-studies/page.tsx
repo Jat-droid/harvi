@@ -25,6 +25,7 @@ export default function CaseStudiesPage() {
   const dummyCases = [
     { slug: 'global-logistics-erp', title: 'Modernizing a Global Logistics ERP', industry: 'Logistics' },
     { slug: 'fintech-predictive-ai', title: 'Implementing Predictive AI in FinTech', industry: 'Finance' },
+    { slug: 'enterprise-cloud-crm', title: 'Enterprise Multi-Tenant SaaS & Medical CRM', industry: 'Healthcare' },
   ];
 
   return (

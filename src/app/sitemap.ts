@@ -35,6 +35,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const defaultCaseStudySlugs = [
     'global-logistics-erp',
     'fintech-predictive-ai',
+    'enterprise-cloud-crm',
   ];
 
   let blogRoutes: MetadataRoute.Sitemap = [];

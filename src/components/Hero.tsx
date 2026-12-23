@@ -103,29 +103,43 @@ const Hero = () => {
           </motion.h1>
 
           <p className="mt-6 text-xl md:text-2xl text-slate-600 mb-10 max-w-2xl mx-auto font-light">
-            We build enterprise-grade software with startup speed. Elevate your business with scalable, futuristic IT solutions.
+            We architect enterprise-grade software, AI systems, and cloud platforms with startup agility. Engineered for speed, scale, and uncompromising reliability.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-6">
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="w-full sm:w-auto">
               <Link 
                 href="/contact" 
-                title="Initialize your IT Project with us"
+                title="Book an Architecture Call with our senior engineering team"
                 className="px-8 py-4 text-lg font-medium text-white bg-dark hover:bg-slate-800 rounded-full shadow-2xl transition-all flex items-center justify-center w-full"
               >
-                Initialize Project
+                Book Architecture Call
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Link>
             </motion.div>
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="w-full sm:w-auto">
               <Link 
-                href="/portfolio" 
-                title="View our completed IT solutions portfolio"
+                href="/case-studies" 
+                title="Explore our client case studies and measurable outcomes"
                 className="px-8 py-4 text-lg font-medium text-slate-800 bg-white border border-slate-200 hover:border-slate-300 rounded-full shadow-sm transition-all flex items-center justify-center w-full text-center"
               >
-                View Our Work
+                Explore Case Studies
               </Link>
             </motion.div>
+          </div>
+
+          {/* Trust Marquee */}
+          <div className="mt-16 pt-10 border-t border-slate-200/60 max-w-4xl mx-auto">
+            <p className="text-xs uppercase tracking-widest text-slate-400 font-semibold mb-6">
+              Trusted by engineering leaders across FinTech, HealthTech, Logistics & AI
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-8 md:gap-12 opacity-75 grayscale hover:grayscale-0 transition-all duration-300">
+              <span className="font-bold text-slate-700 tracking-tight text-lg">FinPulse Global</span>
+              <span className="font-bold text-slate-700 tracking-tight text-lg">Nexus Logistics</span>
+              <span className="font-bold text-slate-700 tracking-tight text-lg">OmniScale Cloud</span>
+              <span className="font-bold text-slate-700 tracking-tight text-lg">Aether Health</span>
+              <span className="font-bold text-slate-700 tracking-tight text-lg">Hyperion AI</span>
+            </div>
           </div>
         </motion.div>
       </div>

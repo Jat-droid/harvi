@@ -1,90 +1,147 @@
 "use client";
 import React from 'react';
-import { motion } from 'framer-motion';
-import { Zap, ShieldCheck, Code2 } from 'lucide-react';
+import { Shield, Check, X, Minus, Sparkles } from 'lucide-react';
 
-const reasons = [
+interface ComparisonRow {
+  dimension: string;
+  harvi: string;
+  agency: string;
+  freelancer: string;
+}
+
+const comparisonData: ComparisonRow[] = [
   {
-    icon: <Code2 className="w-6 h-6 text-white" />,
-    title: "Intelligence Architecture",
-    description: "From predictive models to scalable backend architectures, our team handles the entire technical lifecycle."
+    dimension: 'Code & IP Ownership',
+    harvi: '100% Day-One Transfer. Full Git commit history, raw source files, and Dockerfiles under your account.',
+    agency: 'Vendor lock-in with proprietary agency frameworks, delayed handoffs, or recurring license fees.',
+    freelancer: 'Ambiguous IP rights, fragmented local files, and undocumented dependencies.'
   },
   {
-    icon: <ShieldCheck className="w-6 h-6 text-white" />,
-    title: "Enterprise-Grade Reliability",
-    description: "Security and compliance are built-in from day one. We deliver CRM and ERP nodes that meet strict corporate standards."
+    dimension: 'CI/CD & Automated Testing',
+    harvi: 'Automated multi-stage pipelines: static linting, unit/E2E test suites, and preview staging on every PR.',
+    agency: 'Manual deployment scripts, quarterly manual QA rounds, and high risk of staging regressions.',
+    freelancer: 'Direct FTP/SSH deploys to production without automated test coverage.'
   },
   {
-    icon: <Zap className="w-6 h-6 text-white" />,
-    title: "Startup Speed",
-    description: "We iterate rapidly. Get your MVP to market faster or deploy critical enterprise features without the usual corporate bloat."
+    dimension: 'Post-Launch SLA & Support',
+    harvi: 'Guaranteed 99.9% uptime SLA, 24/7 telemetry monitoring, and dedicated Slack/Teams lead engineer channel.',
+    agency: 'Slow ticketing portal with 48h+ wait times, rigid change orders, and tier-1 support barriers.',
+    freelancer: 'No guaranteed SLA; high availability risk and single point of developer failure.'
+  },
+  {
+    dimension: 'Latency & Performance Targets',
+    harvi: 'Sub-100ms global Edge CDN propagation, Core Web Vitals 95+ score, and optimized asset bundles.',
+    agency: 'Bloated third-party theme wrappers, unoptimized databases, and slow 3s+ LCP times.',
+    freelancer: 'Basic shared hosting configuration with minimal caching or CDN tuning.'
   }
 ];
 
 const WhyUs = () => {
   return (
-    <section id="about" className="py-24 bg-slate-50 relative overflow-hidden">
-      <div className="absolute right-0 top-0 w-1/3 h-full bg-primary-50 rounded-l-[100px] -z-0 opacity-50 hidden lg:block"></div>
-      
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <h2 className="text-sm font-bold text-primary-600 uppercase tracking-widest mb-2">The Harvi Advantage</h2>
-            <h3 className="text-3xl md:text-5xl font-bold text-slate-900 mb-6">Built for scale, designed for impact.</h3>
-            <p className="text-slate-600 text-lg mb-8 leading-relaxed">
-              We don't just write code; we build high-performance digital ecosystems that leverage AI, Automation, and Cloud to dominate markets.
-            </p>
-            
-            <div className="space-y-8">
-              {reasons.map((reason, index) => (
-                <div key={index} className="flex items-start">
-                  <div className="flex-shrink-0 w-12 h-12 bg-dark rounded-xl flex items-center justify-center mr-5 shadow-lg shadow-dark/20">
-                    {reason.icon}
+    <section id="why-us" className="py-24 bg-white relative">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="text-center mb-16">
+          <div className="inline-flex items-center px-3 py-1 rounded-full bg-primary-100 text-primary-700 font-semibold text-xs uppercase tracking-widest mb-4">
+            <Shield className="w-3.5 h-3.5 mr-1.5" />
+            Competitive Advantage
+          </div>
+          <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 tracking-tight">
+            Why Engineering Teams Choose Harvi
+          </h2>
+          <p className="mt-4 text-slate-600 max-w-2xl mx-auto text-lg font-light">
+            How Harvi IT Solutions compares to traditional software agencies and independent freelancers.
+          </p>
+        </div>
+
+        {/* Desktop Comparison Table */}
+        <div className="hidden lg:block overflow-hidden rounded-3xl border border-slate-200 shadow-sm">
+          <table className="w-full text-left border-collapse">
+            <thead>
+              <tr className="bg-slate-50 border-b border-slate-200">
+                <th className="py-5 px-6 text-sm font-bold text-slate-500 uppercase tracking-wider w-1/4">
+                  Evaluation Dimension
+                </th>
+                <th className="py-5 px-6 text-sm font-extrabold text-primary-600 uppercase tracking-wider w-1/3 bg-primary-50/50 border-x border-primary-100">
+                  <div className="flex items-center">
+                    <Sparkles className="w-4 h-4 mr-1.5 text-primary-600" />
+                    Harvi IT Solutions
                   </div>
-                  <div>
-                    <h4 className="text-xl font-bold text-slate-900 mb-2">{reason.title}</h4>
-                    <p className="text-slate-600 text-sm">{reason.description}</p>
-                  </div>
-                </div>
+                </th>
+                <th className="py-5 px-6 text-sm font-bold text-slate-500 uppercase tracking-wider w-1/5">
+                  Traditional Agencies
+                </th>
+                <th className="py-5 px-6 text-sm font-bold text-slate-500 uppercase tracking-wider w-1/5">
+                  Freelancers / Contract
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-200">
+              {comparisonData.map((row, index) => (
+                <tr key={index} className="hover:bg-slate-50/50 transition-colors">
+                  <td className="py-6 px-6 font-bold text-slate-900 text-sm align-top">
+                    {row.dimension}
+                  </td>
+                  <td className="py-6 px-6 text-sm text-slate-900 bg-primary-50/20 border-x border-primary-100/60 align-top">
+                    <div className="flex items-start">
+                      <div className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mr-3 mt-0.5">
+                        <Check className="w-3.5 h-3.5" />
+                      </div>
+                      <span className="font-medium leading-relaxed">{row.harvi}</span>
+                    </div>
+                  </td>
+                  <td className="py-6 px-6 text-sm text-slate-600 align-top">
+                    <div className="flex items-start">
+                      <div className="w-5 h-5 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mr-3 mt-0.5">
+                        <Minus className="w-3.5 h-3.5" />
+                      </div>
+                      <span className="leading-relaxed">{row.agency}</span>
+                    </div>
+                  </td>
+                  <td className="py-6 px-6 text-sm text-slate-600 align-top">
+                    <div className="flex items-start">
+                      <div className="w-5 h-5 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center shrink-0 mr-3 mt-0.5">
+                        <X className="w-3.5 h-3.5" />
+                      </div>
+                      <span className="leading-relaxed">{row.freelancer}</span>
+                    </div>
+                  </td>
+                </tr>
               ))}
+            </tbody>
+          </table>
+        </div>
+
+        {/* Mobile & Tablet Card Layout */}
+        <div className="lg:hidden space-y-6">
+          {comparisonData.map((row, index) => (
+            <div key={index} className="p-6 bg-slate-50 rounded-2xl border border-slate-200">
+              <h3 className="font-extrabold text-slate-900 text-lg mb-4">{row.dimension}</h3>
+              
+              <div className="space-y-4">
+                <div className="p-4 bg-primary-50/60 rounded-xl border border-primary-200/60">
+                  <div className="text-xs font-bold text-primary-700 uppercase tracking-wider mb-1 flex items-center">
+                    <Check className="w-3.5 h-3.5 mr-1" />
+                    Harvi IT Solutions
+                  </div>
+                  <p className="text-slate-900 font-medium text-sm leading-relaxed">{row.harvi}</p>
+                </div>
+
+                <div className="p-4 bg-white rounded-xl border border-slate-200">
+                  <div className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">
+                    Traditional Agencies
+                  </div>
+                  <p className="text-slate-600 text-sm leading-relaxed">{row.agency}</p>
+                </div>
+
+                <div className="p-4 bg-white rounded-xl border border-slate-200">
+                  <div className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">
+                    Freelancers / Contractors
+                  </div>
+                  <p className="text-slate-600 text-sm leading-relaxed">{row.freelancer}</p>
+                </div>
+              </div>
             </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="relative"
-          >
-            <div className="glass-dark p-8 md:p-12 rounded-3xl relative z-10 border border-slate-700">
-              <pre className="text-sm text-slate-300 font-mono overflow-x-auto">
-                <code>
-{`// Initialize Harvi Intelligence Hub
-const ecosystem = new HarviSolutions({
-  type: 'Neural Enterprise Node',
-  scale: 'Global Availability',
-  latency: 'Sub-100ms'
-});
-
-await ecosystem.architect();
-await ecosystem.develop();
-const success = await ecosystem.deploy();
-
-if (success) {
-  console.log("Operations synced successfully.");
-}`}
-                </code>
-              </pre>
-            </div>
-            {/* Decorative background for code block */}
-            <div className="absolute -inset-4 bg-gradient-to-r from-primary-500 to-rose-400 opacity-30 blur-2xl rounded-[3rem] -z-10"></div>
-          </motion.div>
+          ))}
         </div>
       </div>
     </section>

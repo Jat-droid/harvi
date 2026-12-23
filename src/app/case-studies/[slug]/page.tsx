@@ -7,6 +7,7 @@ import { prisma } from '@/lib/prisma';
 const fallbackCaseStudies = [
   'global-logistics-erp',
   'fintech-predictive-ai',
+  'enterprise-cloud-crm',
 ];
 
 export async function generateStaticParams() {
